@@ -1,6 +1,6 @@
 import TextField from '@/components/atoms/text-field';
 import { TextChangeParams } from '@/domains/input.types';
-import useComplaintStore from '@/hooks/use-complaint-store';
+import useComplaintStore, { Complaint } from '@/hooks/use-complaint-store';
 import { Button } from '@react-navigation/elements';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -13,7 +13,9 @@ const initialForm = {
 };
 
 const NewComplaintScreen = () => {
-  const { addComplaint } = useComplaintStore();
+  const { addComplaint } = useComplaintStore() as {
+    addComplaint: (complaint: Omit<Complaint, 'id' | 'status'>) => void;
+  };
   const [form, setForm] = useState(initialForm);
   const router = useRouter();
 

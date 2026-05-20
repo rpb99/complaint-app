@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-interface Complaint {
+export interface Complaint {
   id: number;
   subject: string;
   description: string;

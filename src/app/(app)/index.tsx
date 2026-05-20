@@ -1,12 +1,12 @@
 import ComplaintItem from '@/components/atoms/complaint-item';
-import useComplaintStore from '@/hooks/use-complaint-store';
+import useComplaintStore, { Complaint } from '@/hooks/use-complaint-store';
 import { Button } from '@react-navigation/elements';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 const ListComplaint = () => {
-  const { complaints } = useComplaintStore();
+  const { complaints } = useComplaintStore() as { complaints: Complaint[] };
   const router = useRouter();
   const handleSignOut = () => {
     router.replace('/sign-in');
